@@ -11,14 +11,6 @@ ALTER TABLE people
 ADD COLUMN department_id INT UNSIGNED;
 
 Q3
-テーブルの状態が整ったので、続いてレコードを作成していきましょう。
-departments、people、reportsテーブルに以下の条件を満たすようなレコードを挿入してください。
-営業、開発、経理、人事、情報システム
-10人分のレコードを追加する
-人数比率は営業3人、開発4人、経理1人、人事1人、情報システム1人
-10件の日報を追加する
-日報は誰に紐付けてもいいが、存在しないperson_idとは紐付けない
-日報の文字数は最低10文字で、同じ日報を作成しない
 INSERT INTO departments (department_id, name)
 VALUES
 (1, '営業'),
@@ -69,10 +61,10 @@ WHERE gender = 1
 ORDER BY age DESC;
 
 Q6
-このSQL文は、people テーブルの中から
-department_id カラムの値が 1 のレコードだけを取り出し、
-そのレコードの中にある name カラム・email カラム・age カラムの情報を取得します。
-さらに、取り出したレコードを created_at カラムを基準に並び替えて表示します。
+people テーブルの中から
+WHEREでdepartment_id カラムの値が 1 のレコードだけを取り出し、
+そのレコードの中にある name カラム・email カラム・age カラムの情報をSELECTで取得します。
+さらに、取り出したレコードを created_at カラムをORDER BYで基準に並び替えて表示します。
 
 Q7
 SELECT name
